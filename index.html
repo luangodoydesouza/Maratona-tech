@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sugestões para a cidade de Rio Branco do Ivaí</title>
+    <title>Denúncias sobre Poluição - Rio Branco do Ivaí</title>
     <style>
         :root {
-            --primary-color: #4361ee;
-            --secondary-color: #3f37c9;
-            --accent-color: #4895ef;
+            --primary-color: #2e7d32;
+            --secondary-color: #1b5e20;
+            --accent-color: #4caf50;
             --light-color: #f8f9fa;
             --dark-color: #212529;
             --success-color: #4cc9f0;
@@ -30,13 +30,13 @@
         }
 
         body {
-            background-color: #f5f7ff;
+            background-color: #f5fff7;
             color: var(--dark-color);
             line-height: 1.6;
             padding: 20px;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.05) 0%, transparent 20%),
-                radial-gradient(circle at 90% 80%, rgba(72, 149, 239, 0.05) 0%, transparent 20%);
+                radial-gradient(circle at 10% 20%, rgba(46, 125, 50, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(76, 175, 80, 0.05) 0%, transparent 20%);
         }
 
         .container {
@@ -94,7 +94,7 @@
 
         .mode-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 10px rgba(67, 97, 238, 0.2);
+            box-shadow: 0 5px 10px rgba(46, 125, 50, 0.2);
         }
 
         /* Estilos do Formulário Tradicional */
@@ -206,7 +206,7 @@
         .submit-btn:hover {
             background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
         }
 
         /* Mensagens de Status */
@@ -219,9 +219,37 @@
         }
 
         .success {
-            background-color: rgba(76, 201, 240, 0.2);
+            background-color: rgba(76, 175, 80, 0.2);
             color: var(--dark-color);
-            border: 1px solid var(--success-color);
+            border: 1px solid var(--accent-color);
+        }
+
+        .error {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: var(--dark-color);
+            border: 1px solid #f44336;
+        }
+
+        /* Tipos de poluição */
+        .pollution-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .pollution-type {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pollution-type.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(46, 125, 50, 0.1);
         }
 
         @media (max-width: 768px) {
@@ -237,12 +265,16 @@
                 flex-direction: column;
                 gap: 10px;
             }
+            
+            .pollution-types {
+                grid-template-columns: 1fr 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Sugestões para a cidade de Rio Branco do Ivaí</h1>
+        <h1>Denúncias sobre Poluição em Rio Branco do Ivaí</h1>
         
         <div class="mode-selector">
             <button class="mode-btn active" data-mode="form">Modo Formulário</button>
@@ -251,9 +283,9 @@
         
         <!-- Formulário Tradicional -->
         <div id="formContainer" class="form-container">
-            <p>Preencha o formulário para enviar sua sugestão ou reclamação:</p>
+            <p>Ajude a combater a poluição em nossa cidade. Denuncie ou sugira melhorias:</p>
             
-            <form id="formSugestao">
+            <form id="formDenuncia">
                 <div class="form-group">
                     <label for="nome">Nome:</label>
                     <input type="text" id="nome" name="nome" required>
@@ -265,40 +297,50 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="tipo">Tipo de Mensagem:</label>
-                    <select id="tipo" name="tipo" required>
-                        <option value="Sugestão">Sugestão</option>
-                        <option value="Reclamação">Reclamação</option>
-                    </select>
+                    <label>Tipo de Poluição:</label>
+                    <div class="pollution-types">
+                        <div class="pollution-type" data-type="Ar">Ar</div>
+                        <div class="pollution-type" data-type="Água">Água</div>
+                        <div class="pollution-type" data-type="Solo">Solo</div>
+                        <div class="pollution-type" data-type="Sonora">Sonora</div>
+                        <div class="pollution-type" data-type="Visual">Visual</div>
+                        <div class="pollution-type" data-type="Lixo">Lixo</div>
+                    </div>
+                    <input type="hidden" id="tipoPoluicao" name="tipoPoluicao" required>
                 </div>
                 
                 <div class="form-group">
-                    <label for="mensagem">Mensagem:</label>
-                    <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+                    <label for="local">Local (rua, bairro, ponto de referência):</label>
+                    <input type="text" id="local" name="local" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensagem">Descrição detalhada:</label>
+                    <textarea id="mensagem" name="mensagem" rows="6" required placeholder="Descreva o problema, horários em que ocorre, possíveis causas, etc."></textarea>
                 </div>
                 
                 <div class="confirmation-checkbox">
                     <input type="checkbox" id="receberCopia" name="receberCopia" checked>
-                    <label for="receberCopia">Receber cópia da mensagem no meu email</label>
+                    <label for="receberCopia">Receber cópia da denúncia no meu email</label>
                 </div>
                 
-                <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                <button type="submit" class="submit-btn">Enviar Denúncia</button>
             </form>
         </div>
         
         <!-- Terminal de Comandos -->
         <div id="terminalContainer" class="terminal-container">
             <div class="terminal-header">
-                <span>Terminal de Sugestões - Prefeitura Municipal</span>
+                <span>Terminal de Denúncias Ambientais - Prefeitura Municipal</span>
                 <span>v1.0.0</span>
             </div>
             
             <div class="terminal-body" id="terminalOutput">
-                <div>Bem-vindo ao Terminal de Sugestões da Prefeitura</div>
+                <div>Bem-vindo ao Terminal de Denúncias sobre Poluição</div>
                 <div>Digite <span class="terminal-command">ajuda</span> para ver os comandos disponíveis</div>
                 <br>
                 <div class="terminal-prompt">>> <span class="terminal-command">iniciar</span></div>
-                <div>Sistema de envio de mensagens pronto.</div>
+                <div>Sistema de denúncias ambientais pronto.</div>
                 <div>Por favor, informe seus dados:</div>
             </div>
             
@@ -333,13 +375,26 @@
             });
         });
         
+        // Seleção de tipos de poluição
+        const pollutionTypes = document.querySelectorAll('.pollution-type');
+        const tipoPoluicaoInput = document.getElementById('tipoPoluicao');
+        
+        pollutionTypes.forEach(type => {
+            type.addEventListener('click', () => {
+                pollutionTypes.forEach(t => t.classList.remove('selected'));
+                type.classList.add('selected');
+                tipoPoluicaoInput.value = type.dataset.type;
+            });
+        });
+        
         // Variáveis para o terminal
         let terminalData = {
             nome: '',
             email: '',
-            tipo: 'Sugestão',
+            tipoPoluicao: '',
+            local: '',
             mensagem: '',
-            step: 0 // 0 = nome, 1 = email, 2 = tipo, 3 = mensagem, 4 = confirmação
+            step: 0 // 0 = nome, 1 = email, 2 = tipo, 3 = local, 4 = mensagem, 5 = confirmação
         };
         
         // Comandos do terminal
@@ -347,9 +402,8 @@
             ajuda: () => {
                 addTerminalOutput(`
                     <div class="terminal-prompt">Comandos disponíveis:</div>
-                    <div><span class="terminal-command">iniciar</span> - Começar novo envio</div>
-                    <div><span class="terminal-command">sugestao</span> - Definir como sugestão</div>
-                    <div><span class="terminal-command">reclamacao</span> - Definir como reclamação</div>
+                    <div><span class="terminal-command">iniciar</span> - Começar nova denúncia</div>
+                    <div><span class="terminal-command">tipo X</span> - Definir tipo de poluição (ar, agua, solo, sonora, visual, lixo)</div>
                     <div><span class="terminal-command">sim</span> - Confirmar envio</div>
                     <div><span class="terminal-command">nao</span> - Cancelar envio</div>
                     <div><span class="terminal-command">limpar</span> - Limpar terminal</div>
@@ -362,44 +416,25 @@
                 terminalData = {
                     nome: '',
                     email: '',
-                    tipo: 'Sugestão',
+                    tipoPoluicao: '',
+                    local: '',
                     mensagem: '',
                     step: 0
                 };
                 addTerminalOutput(`
-                    <div>Sistema de envio de mensagens pronto.</div>
+                    <div>Sistema de denúncias ambientais pronto.</div>
                     <div>Por favor, informe seus dados:</div>
                     <div>Qual é o seu nome completo?</div>
                 `);
             },
-            sugestao: () => {
-                if (terminalData.step >= 2) {
-                    terminalData.tipo = 'Sugestão';
-                    addTerminalOutput(`
-                        <div>Tipo definido como: <span class="terminal-command">Sugestão</span></div>
-                        <div>Por favor, digite sua mensagem:</div>
-                    `);
-                    terminalData.step = 3;
-                }
-            },
-            reclamacao: () => {
-                if (terminalData.step >= 2) {
-                    terminalData.tipo = 'Reclamação';
-                    addTerminalOutput(`
-                        <div>Tipo definido como: <span class="terminal-command">Reclamação</span></div>
-                        <div>Por favor, digite sua mensagem:</div>
-                    `);
-                    terminalData.step = 3;
-                }
-            },
             sim: () => {
-                if (terminalData.step === 4) {
+                if (terminalData.step === 5) {
                     sendTerminalData();
                 }
             },
             nao: () => {
-                if (terminalData.step === 4) {
-                    addTerminalOutput('<div>Envio cancelado. Digite <span class="terminal-command">iniciar</span> para começar novamente.</div>');
+                if (terminalData.step === 5) {
+                    addTerminalOutput('<div>Denúncia cancelada. Digite <span class="terminal-command">iniciar</span> para começar novamente.</div>');
                     terminalData.step = -1;
                 }
             }
@@ -421,10 +456,35 @@
                 // Adiciona o comando no histórico
                 addTerminalOutput(`<div class="terminal-prompt">>> <span class="terminal-command">${command}</span></div>`);
                 
-                // Processa o comando
+                // Processa comandos especiais
                 if (terminalCommands[command]) {
                     terminalCommands[command]();
-                } else {
+                } 
+                // Processa comando "tipo X"
+                else if (command.startsWith('tipo ')) {
+                    const tipo = command.substring(5).toLowerCase();
+                    const tiposValidos = {
+                        'ar': 'Ar', 
+                        'agua': 'Água',
+                        'solo': 'Solo',
+                        'sonora': 'Sonora',
+                        'visual': 'Visual',
+                        'lixo': 'Lixo'
+                    };
+                    
+                    if (tiposValidos[tipo] && terminalData.step >= 2) {
+                        terminalData.tipoPoluicao = tiposValidos[tipo];
+                        addTerminalOutput(`
+                            <div>Tipo definido como: <span class="terminal-command">${tiposValidos[tipo]}</span></div>
+                            <div>Por favor, informe o local da ocorrência (rua, bairro, ponto de referência):</div>
+                        `);
+                        terminalData.step = 3;
+                    } else {
+                        addTerminalOutput('<div>Tipo inválido. Opções: ar, agua, solo, sonora, visual, lixo</div>');
+                    }
+                }
+                // Processa entrada normal
+                else {
                     processTerminalInput(command);
                 }
             }
@@ -446,23 +506,30 @@
                     }
                     terminalData.email = input;
                     addTerminalOutput(`
-                        <div>Esta é uma <span class="terminal-command">sugestao</span> ou <span class="terminal-command">reclamacao</span>?</div>
+                        <div>Qual o tipo de poluição? (Digite <span class="terminal-command">tipo X</span>, onde X pode ser: ar, agua, solo, sonora, visual, lixo)</div>
                     `);
                     terminalData.step = 2;
                     break;
                     
-                case 3: // Mensagem
+                case 3: // Local
+                    terminalData.local = input;
+                    addTerminalOutput('<div>Descreva detalhadamente a situação (poluição, horários, causas, etc.):</div>');
+                    terminalData.step = 4;
+                    break;
+                    
+                case 4: // Mensagem
                     terminalData.mensagem = input;
                     addTerminalOutput(`
                         <div>Confira seus dados:</div>
                         <div>Nome: ${terminalData.nome}</div>
                         <div>Email: ${terminalData.email}</div>
-                        <div>Tipo: ${terminalData.tipo}</div>
-                        <div>Mensagem: ${terminalData.mensagem}</div>
+                        <div>Tipo: ${terminalData.tipoPoluicao}</div>
+                        <div>Local: ${terminalData.local}</div>
+                        <div>Descrição: ${terminalData.mensagem}</div>
                         <br>
-                        <div>Confirmar envio? (<span class="terminal-command">sim</span> / <span class="terminal-command">nao</span>)</div>
+                        <div>Confirmar denúncia? (<span class="terminal-command">sim</span> / <span class="terminal-command">nao</span>)</div>
                     `);
-                    terminalData.step = 4;
+                    terminalData.step = 5;
                     break;
                     
                 default:
@@ -473,40 +540,41 @@
         // Enviar dados do terminal
         function sendTerminalData() {
             // Email da prefeitura (substitua pelo email real)
-            const emailPrefeitura = 'contato@prefeitura.nossacidade.gov.br';
+            const emailPrefeitura = 'meioambiente@riobrancodoivai.pr.gov.br';
             
             // Assunto do email
-            const assunto = `${terminalData.tipo} para a Cidade - ${terminalData.nome}`;
+            const assunto = `Denúncia de Poluição - ${terminalData.tipoPoluicao} - ${terminalData.nome}`;
             
             // Corpo do email para a prefeitura
             const corpoEmailPrefeitura = `
+                Tipo de Poluição: ${terminalData.tipoPoluicao}
+                Local: ${terminalData.local}
+                
+                Denunciante:
                 Nome: ${terminalData.nome}
                 Email: ${terminalData.email}
-                Tipo: ${terminalData.tipo}
                 
-                Mensagem:
+                Descrição:
                 ${terminalData.mensagem}
                 
                 ---
-                Esta mensagem foi enviada através do terminal de sugestões do site.
+                Esta denúncia foi enviada através do terminal do site.
             `;
             
             // Corpo do email de confirmação para o cidadão
             const corpoEmailConfirmacao = `
                 Prezado(a) ${terminalData.nome},
                 
-                Agradecemos pelo seu contato! Esta é uma confirmação de que recebemos sua ${terminalData.tipo.toLowerCase()}:
+                Agradecemos pela sua denúncia ambiental! Esta é uma confirmação de que recebemos sua comunicação sobre poluição ${terminalData.tipoPoluicao.toLowerCase()} no local ${terminalData.local}.
                 
-                "${terminalData.mensagem}"
-                
-                Sua mensagem foi encaminhada para o setor responsável e será analisada.
-                Caso necessário, entraremos em contato através deste email.
+                Sua mensagem foi encaminhada para a Secretaria Municipal de Meio Ambiente e será analisada.
                 
                 Protocolo: #${Math.floor(Math.random() * 1000000).toString().padStart(6, '0')}
                 Data: ${new Date().toLocaleDateString('pt-BR')}
                 
                 Atenciosamente,
-                Prefeitura Municipal de Nossa Cidade
+                Secretaria Municipal de Meio Ambiente
+                Rio Branco do Ivaí - PR
                 
                 ---
                 Esta é uma mensagem automática, por favor não responda.
@@ -515,81 +583,82 @@
             // Criar link mailto para a prefeitura
             const mailtoLinkPrefeitura = `mailto:${emailPrefeitura}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpoEmailPrefeitura)}`;
             
-            // Criar link mailto para confirmação
-            const mailtoLinkConfirmacao = `mailto:${terminalData.email}?subject=Confirmação de ${terminalData.tipo.toLowerCase()}&body=${encodeURIComponent(corpoEmailConfirmacao)}`;
-            
             // Abrir cliente de email para enviar à prefeitura
             window.location.href = mailtoLinkPrefeitura;
             
-            // Simular envio de confirmação
-            console.log('Email de confirmação seria enviado para:', terminalData.email);
-            
             // Mostrar mensagem de sucesso
             addTerminalOutput(`
-                <div>Mensagem enviada com sucesso!</div>
+                <div>Denúncia enviada com sucesso!</div>
                 <div>Você receberá uma cópia de confirmação no email cadastrado.</div>
                 <br>
-                <div>Digite <span class="terminal-command">iniciar</span> para enviar outra mensagem.</div>
+                <div>Digite <span class="terminal-command">iniciar</span> para enviar outra denúncia.</div>
             `);
             
             // Mostrar mensagem de status no formulário também
-            showStatus('Mensagem enviada com sucesso através do terminal!', 'success');
+            showStatus('Denúncia enviada com sucesso através do terminal!', 'success');
             
             terminalData.step = -1;
         }
         
         // Enviar dados do formulário tradicional
-        document.getElementById('formSugestao').addEventListener('submit', function(event) {
+        document.getElementById('formDenuncia').addEventListener('submit', function(event) {
             event.preventDefault();
             
             // Coletar dados do formulário
             const nome = document.getElementById('nome').value;
             const email = document.getElementById('email').value;
-            const tipo = document.getElementById('tipo').value;
+            const tipoPoluicao = document.getElementById('tipoPoluicao').value;
+            const local = document.getElementById('local').value;
             const mensagem = document.getElementById('mensagem').value;
             const receberCopia = document.getElementById('receberCopia').checked;
             
-            // Validar email
+            // Validar campos
+            if (!tipoPoluicao) {
+                showStatus('Por favor, selecione o tipo de poluição.', 'error');
+                return;
+            }
+            
             if (!validateEmail(email)) {
                 showStatus('Por favor, insira um email válido.', 'error');
                 return;
             }
             
             // Email da prefeitura (substitua pelo email real)
-            const emailPrefeitura = 'rafael.assis.santos@escola.pr.gov.br';
+            const emailPrefeitura = 'meioambiente@riobrancodoivai.pr.gov.br';
             
             // Assunto do email
-            const assunto = `${tipo} para a Cidade - ${nome}`;
+            const assunto = `Denúncia de Poluição - ${tipoPoluicao} - ${nome}`;
             
             // Corpo do email para a prefeitura
             const corpoEmailPrefeitura = `
+                Tipo de Poluição: ${tipoPoluicao}
+                Local: ${local}
+                
+                Denunciante:
                 Nome: ${nome}
                 Email: ${email}
-                Tipo: ${tipo}
                 
-                Mensagem:
+                Descrição:
                 ${mensagem}
                 
                 ---
-                Esta mensagem foi enviada através do formulário de contato do site.
+                Esta denúncia foi enviada através do formulário do site.
             `;
             
             // Corpo do email de confirmação para o cidadão
             const corpoEmailConfirmacao = `
                 Prezado(a) ${nome},
                 
-                Agradecemos pelo seu contato! Esta é uma confirmação de que recebemos sua ${tipo.toLowerCase()}:
+                Agradecemos pela sua denúncia ambiental! Esta é uma confirmação de que recebemos sua comunicação sobre poluição ${tipoPoluicao.toLowerCase()} no local ${local}.
                 
-                "${mensagem}"
-                
-                Sua mensagem foi encaminhada para o setor responsável e será analisada.
-                Caso necessário, entraremos em contato através deste email.
+                Sua mensagem foi encaminhada para a Secretaria Municipal de Meio Ambiente e será analisada.
                 
                 Protocolo: #${Math.floor(Math.random() * 1000000).toString().padStart(6, '0')}
                 Data: ${new Date().toLocaleDateString('pt-BR')}
                 
                 Atenciosamente,
-                Prefeitura Municipal de Nossa Cidade
+                Secretaria Municipal de Meio Ambiente
+                Rio Branco do Ivaí - PR
                 
                 ---
                 Esta é uma mensagem automática, por favor não responda.
@@ -608,14 +677,15 @@
             
             // Mostrar mensagem de sucesso
             const msgSucesso = receberCopia 
-                ? 'Obrigado pela sua contribuição! Um email foi gerado para a prefeitura e você receberá uma cópia de confirmação.' 
-                : 'Obrigado pela sua contribuição! Um email foi gerado para a prefeitura com sua mensagem.';
+                ? 'Obrigado pela sua denúncia! Um email foi gerado para a prefeitura e você receberá uma cópia de confirmação.' 
+                : 'Obrigado pela sua denúncia! Um email foi gerado para a prefeitura com sua mensagem.';
             
             showStatus(msgSucesso, 'success');
             
             // Limpar formulário (opcional)
             setTimeout(() => {
                 this.reset();
+                document.querySelectorAll('.pollution-type').forEach(t => t.classList.remove('selected'));
                 document.getElementById('statusMessage').style.display = 'none';
             }, 10000);
         });
